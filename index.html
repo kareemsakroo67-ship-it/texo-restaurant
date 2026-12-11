@@ -49,6 +49,11 @@
   nav.links a:hover{color:var(--navy)}
   .top .btn{padding:11px 20px;font-size:15px}
 
+  .demobar{background:#FFFBEB;border-bottom:1px solid #FDE68A;color:#92400E;font-size:13px;line-height:1.7}
+  .demobar .wrap{padding:10px 24px}
+  .demobar b{background:#92400E;color:#FFFBEB;font-size:11px;padding:2px 8px;border-radius:6px;
+    margin-inline-end:8px;letter-spacing:.03em}
+
   /* ---------- hero ---------- */
   .hero{padding:52px 0 18px}
   .hero .grid{display:grid;grid-template-columns:1fr 1.06fr;grid-template-areas:"head board" "body board";
@@ -71,6 +76,8 @@
   .board:before{content:"";position:absolute;inset-inline-start:-40%;top:-70%;width:120%;height:150%;
     background:radial-gradient(closest-side,rgba(37,99,235,.28),transparent 72%);pointer-events:none}
   .board .bhead{display:flex;align-items:center;justify-content:space-between;gap:14px;position:relative}
+  .board .bhead .mini{font-family:'Noto Sans Arabic',sans-serif;font-size:10.5px;font-weight:600;
+    background:#1E293B;color:#94A3B8;border:1px solid #2B374B;padding:1px 7px;border-radius:6px;margin-inline-start:6px}
   .board .bhead .t{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:17px}
   .board .bhead .d{font-size:12.5px;color:#94A3B8;margin-top:2px}
   .clock{display:flex;align-items:center;gap:8px;font-size:15px;color:#E2E8F0}
@@ -177,8 +184,20 @@
   .hours li b{color:var(--navy);font-weight:600}
   .addr{font-size:15px;color:var(--grey);margin:0 0 16px}
   .addr b{color:var(--navy);display:block;font-size:17px;margin-bottom:4px}
+  .mapnote{font-size:13px;color:var(--grey);margin:0}
   .map{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--blue);
     text-decoration:none;border-bottom:1.5px solid #DBEAFE;padding-bottom:2px}
+
+  .dlg{border:0;border-radius:20px;padding:22px 22px 18px;max-width:520px;width:calc(100% - 32px);
+    box-shadow:0 30px 80px rgba(17,24,39,.3);color:var(--ink);font-family:'Noto Sans Arabic',sans-serif}
+  .dlg::backdrop{background:rgba(17,24,39,.45)}
+  .dlghead{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:16px;margin-bottom:12px}
+  .dlg .mini{font-family:'Noto Sans Arabic',sans-serif;font-size:10.5px;font-weight:600;background:#EFF6FF;
+    color:var(--blue);border:1px solid #DBEAFE;padding:1px 7px;border-radius:6px;margin-inline-start:6px}
+  .dlgmsg{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px;
+    font-family:'Noto Sans Arabic',monospace;font-size:14px;line-height:1.9;white-space:pre-wrap;margin:0}
+  .dlgnote{font-size:12.5px;color:var(--grey);margin:12px 0 16px;line-height:1.7}
+  .dlg form{display:flex;justify-content:flex-end;margin:0}
 
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--grey);font-size:13.5px}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
@@ -233,12 +252,16 @@
   </div>
 </header>
 
+<div class="demobar" role="note">
+  <div class="wrap"><b>ديمو</b> مطعم تجريبي، وكل اللي على الصفحة بيانات عيّنة: المواعيد، والمنيو والأسعار، والطاولات. مفيش حجز بيتم، ومفيش رسالة بتتبعت لأي مكان.</div>
+</div>
+
 <main id="top">
   <section class="hero">
     <div class="wrap">
       <div class="grid">
         <div class="col-head">
-          <span class="kicker"><b>مدينة نصر</b> · مطبخ بيت مصري · مفتوح كل يوم</span>
+          <span class="kicker"><b>مدينة نصر</b> · مطبخ بيت مصري · بيانات ديمو</span>
           <h1>شوف الطاولة الفاضية قبل ما تكلم حد.</h1>
         </div>
         <div class="col-body">
@@ -253,7 +276,7 @@
         <div class="board" id="board" aria-label="لوحة الليلة">
           <div class="bhead">
             <div>
-              <div class="t">لوحة الليلة</div>
+              <div class="t">لوحة الليلة <span class="mini">ديمو</span></div>
               <div class="d" id="dateLine">—</div>
             </div>
             <div class="clock"><span class="live" aria-hidden="true"></span><span class="num" id="clock">—</span></div>
@@ -315,7 +338,7 @@
           </div>
           <div class="grow">
             <button class="clear" id="clearBtn">فضّي الطلب</button>
-            <button class="btn" id="orderBtn">الأوردر على واتساب</button>
+            <button class="btn" id="orderBtn">اعرض رسالة الطلب</button>
           </div>
         </div>
       </div>
@@ -328,7 +351,7 @@
         <div class="card">
           <h2>المكان</h2>
           <p class="addr"><b>١٢ شارع مصطفى النحاس، مدينة نصر، القاهرة</b>دور أرضي، الدخول من الشارع الجانبي، فيه موقف قدام المكان.</p>
-          <a class="map" href="https://www.google.com/maps/search/?api=1&query=Mostafa+El+Nahas+Street+Nasr+City+Cairo" target="_blank" rel="noopener">افتح الموقع على الخريطة ↗</a>
+          <p class="mapnote">العنوان عيّنة للديمو، مش مكان حقيقي.</p>
         </div>
         <div class="card">
           <h2 style="font-size:19px;margin-bottom:4px">المواعيد</h2>
@@ -338,6 +361,13 @@
     </div>
   </section>
 </main>
+
+<dialog id="dlg" class="dlg">
+  <div class="dlghead">الرسالة اللي كانت هتتبعت للمطعم <span class="mini">معاينة</span></div>
+  <pre id="dlgmsg" class="dlgmsg"></pre>
+  <p class="dlgnote">في النسخة الحقيقية الرسالة دي بتتبعت لرقم المطعم على واتساب بضغطة واحدة. هنا معاينة بس: مفيش حاجة بتتبعت، ومفيش حجز بيتم.</p>
+  <form method="dialog"><button class="btn">تمام</button></form>
+</dialog>
 
 <footer>
   <div class="wrap">
@@ -453,6 +483,10 @@
       b.addEventListener("click", function(){ sel.time = s; sel.table = null; renderBoard(); });
       tw.appendChild(b);
     });
+    if(!tw.dataset.aligned){
+      var pr = tw.querySelector('[aria-pressed="true"]');
+      if(pr && pr.scrollIntoView){ pr.scrollIntoView({inline:"center", block:"nearest"}); tw.dataset.aligned="1"; }
+    }
 
     /* plan */
     var slot = sel.time;
@@ -485,7 +519,7 @@
 
     /* cta */
     var btn = document.getElementById("bookBtn");
-    if(sel.time && sel.table){ btn.textContent = "احجز طاولة " + sel.table + " · " + fmtTime(sel.time[0],sel.time[1]) + " على واتساب"; btn.disabled=false; }
+    if(sel.time && sel.table){ btn.textContent = "اعرض رسالة الحجز · طاولة " + sel.table + " · " + fmtTime(sel.time[0],sel.time[1]); btn.disabled=false; }
     else if(sel.time){ btn.textContent = "اختار طاولة من اللوحة"; btn.disabled=false; }
     else { btn.textContent = "اختار ميعاد من فوق الأول"; btn.disabled=false; }
   }
@@ -495,14 +529,19 @@
     return ["حجز طاولة — طبلية",
             "الميعاد: "+when,
             "الطاولة: "+sel.table,
-            "عدد الأفراد: — ",
+            "عدد الأفراد: 2 (افتراضي في الديمو)",
             "الاسم: —"].join("\n");
   }
 
+  function showPreview(msg){
+    document.getElementById("dlgmsg").textContent = msg;
+    var d = document.getElementById("dlg");
+    if(d && d.showModal) d.showModal();
+  }
   document.getElementById("bookBtn").addEventListener("click", function(){
     if(!sel.time){ document.getElementById("times").scrollIntoView({block:"center"}); return; }
     if(!sel.table){ document.getElementById("plan").scrollIntoView({block:"center"}); return; }
-    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(bookingMessage()), "_blank","noopener");
+    showPreview(bookingMessage());
   });
 
   /* ---------------- menu ---------------- */
@@ -579,7 +618,7 @@
     var lines=cartLines(), total=lines.reduce(function(a,l){return a+l.sum;},0);
     var msg=["أوردر — طبلية"].concat(lines.map(function(l){ return l.qty+" × "+l.name+" = "+l.sum+" ج.م"; }))
       .concat(["الإجمالي: "+total+" ج.م","الاستلام: من الفرع، مدينة نصر"]);
-    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg.join("\n")),"_blank","noopener");
+    showPreview(msg.join("\n"));
   });
 
   /* ---------------- hours ---------------- */
