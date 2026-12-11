@@ -459,6 +459,8 @@
     August:"أغسطس",September:"سبتمبر",October:"أكتوبر",November:"نوفمبر",December:"ديسمبر"};
 
   var OPEN = 13*60, CLOSE = 25*60;   // 13:00 -> 01:00 (25:00 as a continuous scale)
+  function openOf(p){ return p.weekday==="Friday" ? 14*60 : OPEN; }   // Friday opens later
+  function closeOf(p){ return CLOSE; }
   function clockMins(p){ var m=(+p.hour%24)*60 + (+p.minute); return m < 60 ? m + 1440 : m; }
 
   /* ---------------- availability model ---------------- */
@@ -500,7 +502,7 @@
 
   function nowState(){
     var d=new Date(), p=parts(d), t=clockMins(p);
-    var open = t>=OPEN && t<CLOSE;
+    var open = t>=openOf(p) && t<closeOf(p);
     return {d:d,p:p,t:t,open:open};
   }
 
@@ -515,12 +517,14 @@
     var bar = document.getElementById("nightBar");
     if(st.open){
       big.textContent = "مفتوح دلوقتي"; big.className = "big open";
-      var left = CLOSE - st.t, lh = Math.floor(left/60), lm = left%60;
+      var o=openOf(p), c2=closeOf(p);
+      var left = c2 - st.t, lh = Math.floor(left/60), lm = left%60;
       rest.textContent = "بيقفل " + lh + " ساعة و" + lm + " دقيقة من دلوقتي";
-      bar.style.width = Math.max(2, Math.min(100, ((st.t-OPEN)/(CLOSE-OPEN))*100)).toFixed(1) + "%";
+      bar.style.width = Math.max(2, Math.min(100, ((st.t-o)/(c2-o))*100)).toFixed(1) + "%";
     }else{
       big.textContent = "مقفول دلوقتي"; big.className = "big shut";
-      rest.textContent = "بنفتح 1:00 م — تقدر تحجز لليوم من دلوقتي";
+      var o2=openOf(p);
+      rest.textContent = "بنفتح " + fmtTime(Math.floor(o2/60), o2%60) + " — تقدر تحجز لليوم من دلوقتي";
       bar.style.width = "0%";
     }
     document.getElementById("underLine").textContent =
@@ -679,7 +683,7 @@
 
   /* ---------------- hours ---------------- */
   (function(){
-    var rows=[["السبت – الخميس","1:00 م – 1:00 ص"],["الجمعة","1:00 م – 1:00 ص"],["المطبخ","آخر أوردر 12:30 ص"]];
+    var rows=[["السبت – الخميس","1:00 م – 1:00 ص"],["الجمعة","2:00 م – 1:00 ص"],["المطبخ","آخر أوردر 12:30 ص"]];
     var el=document.getElementById("hours");
     rows.forEach(function(r){ var li=document.createElement("li");
       li.innerHTML="<span>"+r[0]+"</span><b>"+r[1]+"</b>"; el.appendChild(li); });
