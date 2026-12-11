@@ -114,18 +114,19 @@
   .zlabel{font-size:11.5px;color:#8CA0B8;text-align:center;border-inline-end:1px solid #2B374B;padding-inline-end:8px}
   .plan{display:grid;grid-template-columns:repeat(8,1fr);gap:8px}
   .plan.b{grid-template-columns:repeat(6,1fr)}
-  .tb{aspect-ratio:1/1;border-radius:10px;border:1.5px solid #3B82F6;background:#1C2B45;color:#FFFFFF;
+  .tb{aspect-ratio:1/1;border-radius:10px;border:1.5px solid #60A5FA;background:#1E3A5F;color:#FFFFFF;
     font-family:'Noto Kufi Arabic',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
     display:flex;align-items:center;justify-content:center;transition:all .14s ease;padding:0}
   .tb:hover:not([disabled]){border-color:#4B6484;color:#fff;transform:translateY(-1px)}
-  .tb[data-taken="1"]{background:#0A1119;border-color:#141E2C;color:#3B4A5F;cursor:not-allowed;
-    text-decoration:line-through;text-decoration-thickness:1.5px}
+  .tb[data-taken="1"]{background:#0A1119;border-color:#101825;color:#465568;cursor:not-allowed;
+    text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.75}
   .tb[aria-pressed="true"]{background:var(--blue);border-color:#60A5FA;color:#fff;
     box-shadow:0 0 0 3px rgba(37,99,235,.28)}
   .legend{display:flex;gap:14px;font-size:11.5px;color:#8CA0B8;margin-top:11px;flex-wrap:wrap}
   .legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
-  .legend .f i{background:#1C2B45;border:1.5px solid #3B82F6}
-  .legend .t i{background:#0A1119;border:1.5px solid #141E2C}
+  .legend .f i{background:#1E3A5F;border:1.5px solid #60A5FA}
+  .legend .t i{background:#0A1119;border:1.5px solid #101825;position:relative;overflow:hidden}
+  .legend .t i:after{content:"";position:absolute;inset:-2px;background:linear-gradient(45deg,transparent 46%,#7B8CA3 46%,#7B8CA3 54%,transparent 54%)}
   .legend .s i{background:var(--blue)}
 
   .booknow{margin-top:16px;position:relative}
@@ -227,6 +228,52 @@
     .status .big{font-size:23px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto}}
+
+  /* ---------- editorial pass: printed board, not a widget ---------- */
+  .hero{padding:38px 0 0}
+  .hero .grid{grid-template-columns:1fr;grid-template-areas:"head" "board" "body";gap:0}
+  .hero h1{font-size:clamp(38px,9.2vw,86px);line-height:1.04;letter-spacing:-.035em;max-width:19ch}
+  .hero .col-body{max-width:56ch;margin:20px 0 4px}
+  .hero .under{margin-top:14px}
+  .board{grid-area:board;border-radius:0;box-shadow:none;border:0;
+    margin:34px calc(50% - 50vw) 0;padding:34px 0 0}
+  .board:before{display:none}
+  .board>*{max-width:var(--max);margin-inline:auto;padding-inline:24px}
+  .board .bhead .t{font-size:12px;letter-spacing:.02em;color:#94A3B8;font-family:'Noto Sans Arabic',sans-serif;font-weight:600}
+  .board .bhead .d{font-size:12px}
+  .board{overflow:visible}
+  .status{margin-top:14px;flex-wrap:wrap;row-gap:4px}
+  .status .big{white-space:nowrap}
+  .status .big{font-size:clamp(34px,7.4vw,60px);letter-spacing:-.02em;line-height:1.05}
+  .status .rest{font-size:12.5px;max-width:34ch}
+  .bar{height:3px;border-radius:0;background:#1E293B;margin-top:18px}
+  .bar i{border-radius:0}
+  .times{gap:0;border-top:1px solid #1F2937;border-bottom:1px solid #1F2937;margin-top:26px;padding:0}
+  .time{background:transparent;border:0;border-bottom:3px solid transparent;border-radius:0;min-width:0;
+    padding:15px 16px 12px;color:#8CA0B8;align-items:flex-start;gap:2px}
+  .time b{font-size:clamp(17px,4.4vw,21px);font-weight:700}
+  .time span{font-size:10.5px}
+  .time[aria-pressed="true"]{background:transparent;color:#fff;border-bottom-color:var(--blue)}
+  .time[aria-pressed="true"] span{color:#93C5FD}
+  .time[disabled]{opacity:.32}
+  .planwrap{margin-top:24px}
+  .planlab{align-items:baseline;margin-bottom:14px}
+  .planlab #planLabel{font-size:12px;color:#94A3B8}
+  #planFree{font-family:'Noto Kufi Arabic',sans-serif;font-weight:700;font-size:clamp(17px,4.2vw,24px);color:#fff}
+  .plan{gap:6px}
+  .tb{border-radius:3px;aspect-ratio:auto;height:clamp(46px,11vw,62px);
+    font-size:clamp(15px,3.6vw,21px);border:1px solid #4A5F80;background:#17253C}
+  .tb[data-taken="1"]{background:#0B1220;border-color:#16202E;color:#3E4C60}
+  .zone{grid-template-columns:64px 1fr;gap:12px}
+  .zlabel{font-size:11px;color:#94A3B8;border-inline-end:1px solid #1F2937}
+  .legend{margin-top:14px;font-size:11.5px}
+  .preview{border-radius:0;border:1px solid #1F2937;background:transparent;margin-top:26px}
+  .bubble{font-size:13px}
+  .booknow{margin-top:0}
+  .booknow .btn{border-radius:0;font-size:17px;padding:19px 20px}
+  .booknow .note{padding:12px 0 26px;font-size:11.5px}
+  .demobar{background:#111827;border-bottom:0;color:#CBD5E1}
+  .demobar b{background:#FDE68A;color:#111827}
 </style>
 </head>
 <body>
@@ -301,9 +348,9 @@
               <div class="plan" id="planB" role="group" aria-label="طاولات التراس"></div>
             </div>
             <div class="legend">
-              <span class="f"><i></i>فاضية</span>
-              <span class="t"><i></i>محجوزة</span>
-              <span class="s"><i></i>اختيارك</span>
+              <span class="f">فاضية <i></i></span>
+              <span class="t">محجوزة <i></i></span>
+              <span class="s">اللي اختارتها <i></i></span>
             </div>
           </div>
 
@@ -461,7 +508,7 @@
     if(st.open){
       big.textContent = "مفتوح دلوقتي"; big.className = "big open";
       var left = CLOSE - st.t, lh = Math.floor(left/60), lm = left%60;
-      rest.textContent = "بيقفل بعد " + lh + " ساعة و" + lm + " دقيقة · آخر أوردر 12:30 ص";
+      rest.textContent = "بيقفل " + lh + " ساعة و" + lm + " دقيقة من دلوقتي";
       bar.style.width = Math.max(2, Math.min(100, ((st.t-OPEN)/(CLOSE-OPEN))*100)).toFixed(1) + "%";
     }else{
       big.textContent = "مقفول دلوقتي"; big.className = "big shut";
@@ -508,7 +555,8 @@
     document.getElementById("planLabel").textContent =
       slot ? "طاولات الساعة " + fmtTime(slot[0],slot[1]) : "طاولات الليلة";
     var freeCount = slot ? slotFree(p,slot) : slotFree(p, TIMES[0]);
-    document.getElementById("planFree").innerHTML = freeCount + " من " + TOTAL + " فاضية";
+    document.getElementById("planFree").innerHTML =
+      freeCount + " فاضية · " + (TOTAL - freeCount) + " محجوزة";
 
     /* whatsapp preview */
     var g = document.getElementById("guests") ? document.getElementById("guests").value : "2";
